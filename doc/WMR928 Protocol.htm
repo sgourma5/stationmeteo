@@ -1,0 +1,1400 @@
+<!-- Source is http://www.netsky.org/WMR/Protocol.htm --><html><head>
+<meta http-equiv="content-type" content="text/html; charset=windows-1250">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1250">
+<title>WMR928 Protocol</title>
+</head>
+
+<body bgcolor="#A7B0C2">
+
+<p>
+                  <font size="2" face="Arial"><strong>WMR918 
+                          PCLINK protocol
+                  (Version 0.2 with 600mb barometer supported)</strong></font></p>
+                  <p><font size="2" face="Arial">1. 
+                          Serial data is sent in 9600 bps from Main unit to PC 
+                          through RS232  <br>
+                  2. For the PC to receive the data from WMR918,
+                  the <font class="font8">'Request to send'</font></font><font class="font5" size="2" face="Arial"> pin of the PC must be setted to request
+                  data, otherwise no data
+                  will be sent.<br>
+                  </font><font class="font5" size="2" face="Times New Roman, Times, serif"> 
+                  <font size="2" face="Arial">3. When WMR918 is going to send the data,
+                  it will send a header 'FFFF'
+                  first, then
+                  follow by the code of the
+                  type of data</font></font><font class="font5" size="2" face="Arial"><br>
+                  4. At the end of data,
+                  WMR918 will send the
+                  checksum of the data<br>
+                  5. WMR918 will send data to the PC when new
+                  data is received.<br>
+                  6. WMR918 will send the 'Minute' data to
+                  the PC every minute to ensure connection
+                  is OK.<br>
+                  7. WMR918 will send the clock data every
+                  1 hour or when new RF clock time is being
+                  received<br>
+                  8. WMR918 will not send the data continously
+                  to the PC, it will send the data byte by
+                  byte. (ie. If there is other task for WM918
+                  to complete such as to receive sensor data,
+                  WMR918 will go to receive the data first,
+                  then resume the sending of PC data).</font></p>
+                  <table x:str="" id="table1" width="400" cellspacing="0" cellpadding="0" border="2" bgcolor="#f2fdaa">
+                    <tbody>
+                      <tr height="21" bgcolor="#b9dcff">
+                        <td colspan="2" class="xl25" rowspan="2" nowrap="nowrap" align="center"><b>
+						<font size="2" face="Arial">Data</font></b></td>
+                        <td class="xl37" colspan="9" nowrap="nowrap" align="center"><font size="-1"><b>
+						<font size="1" face="Arial">Data Type</font></b></font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial">Wind</font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial">Rain</font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial">TH</font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial">Mushroom</font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial">T</font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial">BTH</font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial">Minute</font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial">Clock</font></b></font></td>
+                        <td class="xl52" nowrap="nowrap" align="center" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial">EXTBTH</font></b></font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl34" rowspan="8" width="75" nowrap="nowrap" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial"> Header 1      </font></b></font></td>
+                        <td class="xl35" nowrap="nowrap" align="left" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 
+      0</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl52" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl53" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 2</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl53" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 3</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl52" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl35" nowrap="nowrap" align="left" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 
+      4</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl52" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 5</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl53" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 6</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl53" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 7</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl52" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl49" rowspan="8" width="75" nowrap="nowrap" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial"> Header 2      </font></b></font></td>
+                        <td class="xl35" nowrap="nowrap" align="left" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 
+      0</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl52" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl53" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 2</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl53" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 3</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl52" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl35" nowrap="nowrap" align="left" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 
+      4</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl52" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 5</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl53" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 6</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl53" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 7</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl31" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl30" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                        <td class="xl52" x:num="" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl31" rowspan="8" width="75" nowrap="nowrap" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial"> 3rd Byte<br>
+                        (Device type)</font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 0</font></td>
+                        <td class="xl31" rowspan="8" valign="top" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">0000000<br>
+                        wind</font></td>
+                        <td class="xl31" rowspan="8" valign="top" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">00000001 <br>
+                        rain</font></td>
+                        <td class="xl31" rowspan="8" valign="top" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">00000010<br>
+                        thermo<br>
+                        hygro</font></td>
+                        <td class="xl31" rowspan="8" valign="top" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">00000011<br>
+                        mushroom</font></td>
+                        <td class="xl31" rowspan="8" valign="top" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">00000100<br>
+                        thermo<br>
+                        only</font></td>
+                        <td class="xl31" rowspan="8" valign="top" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">00000101<br>
+                        thermo<br>
+                        hygrobaro</font></td>
+                        <td class="xl31" rowspan="8" valign="top" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">00001110<br>
+                        Minute</font></td>
+                        <td class="xl31" rowspan="8" valign="top" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">00001111<br>
+                        Clock</font></td>
+                        <td class="xl53" rowspan="8" valign="top" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">00000110<br>
+                        thermo<br>
+                        hygrobaro</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 2</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 3</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 4</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 5</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 6</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 7</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl31" rowspan="8" nowrap="nowrap" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial"> 4th Byte     </font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 0</font></td>
+                        <td class="xl31" rowspan="4" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">--</font></td>
+                        <td class="xl31" rowspan="4" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">--</font></td>
+                        <td class="xl31" rowspan="4" valign="top" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Channel<br>
+                        number</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> --  </font></td>
+                        <td class="xl31" rowspan="4" valign="top" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Channel<br>
+                        number</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">--</font></td>
+                        <td class="xl31" rowspan="4" valign="top" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Date1 digit<br>
+                        minute</font></td>
+                        <td class="xl31" rowspan="4" valign="top" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Date1 digit<br>
+                        minute</font></td>
+                        <td class="xl53" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">--</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 2</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 3</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 4</font></td>
+                        <td class="xl33" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Gust over</font></td>
+                        <td class="xl33" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Rate over</font></td>
+                        <td class="xl33" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Dew under</font></td>
+                        <td class="xl33" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Dew under</font></td>
+                        <td class="xl31" x:str="'--" rowspan="2" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">--</font></td>
+                        <td class="xl33" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Dew under</font></td>
+                        <td class="xl31" rowspan="3" valign="top" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Date10<br>
+                        digit<br>
+                        minute</font></td>
+                        <td class="xl46" rowspan="3" valign="top" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Date10<br>
+                        digit<br>
+                        minute</font></td>
+                        <td class="xl56" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Dew under</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 5</font></td>
+                        <td class="xl33" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Avgerage 
+      over</font></td>
+                        <td class="xl33" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Total over</font></td>
+                        <td class="xl33" x:str="'--" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">--</font></td>
+                        <td class="xl33" x:str="'--" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">--</font></td>
+                        <td class="xl33" x:str="'--" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">--</font></td>
+                        <td class="xl56" x:str="'--" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">--</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 6</font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Low batt.</font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Low batt.</font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Low batt.</font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Low batt.</font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Low batt.</font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Low batt.</font></td>
+                        <td class="xl52" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Low batt.</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 7</font></td>
+                        <td class="xl33" x:str="'--" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">--</font></td>
+                        <td class="xl33" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Yesterday 
+      over</font></td>
+                        <td class="xl33" x:str="'--" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">--</font></td>
+                        <td class="xl33" x:str="'--" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">--</font></td>
+                        <td class="xl33" x:str="'--" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">--</font></td>
+                        <td class="xl33" x:str="'--" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">--</font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Batt. Low</font></td>
+                        <td class="xl48" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Batt. Low</font></td>
+                        <td class="xl56" x:str="'--" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">--</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl31" rowspan="8" nowrap="nowrap" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial"> 5thByte     </font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 0</font></td>
+                        <td class="xl31" rowspan="4" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Winddirection1° digit</font></td>
+                        <td class="xl31" rowspan="4" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">CurrentRain<br>
+                        Rate1 digit<br>
+                        in mm/hr</font></td>
+                        <td class="xl31" rowspan="4" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Temp0.1°Cdigit</font></td>
+                        <td class="xl31" rowspan="4" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Temp0.1°Cdigit</font></td>
+                        <td class="xl31" rowspan="4" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Temp0.1°Cdigit</font></td>
+                        <td class="xl31" rowspan="4" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Temp0.1°Cdigit</font></td>
+                        <td class="xl31" rowspan="8" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">   Check-sum   </font></td>
+                        <td class="xl31" rowspan="4" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Date1 digithour</font></td>
+                        <td class="xl53" rowspan="4" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Temp0.1°Cdigit</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 2</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 3</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 4</font></td>
+                        <td class="xl31" rowspan="4" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Winddirection10° digit</font></td>
+                        <td class="xl31" rowspan="4" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">CurrentRain<br>
+                        Rate10 digit<br>
+                        in mm/hr</font></td>
+                        <td class="xl31" rowspan="4" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Temp1°Cdigit</font></td>
+                        <td class="xl31" rowspan="4" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Temp1°Cdigit</font></td>
+                        <td class="xl31" rowspan="4" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Temp1°Cdigit</font></td>
+                        <td class="xl31" rowspan="4" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Temp1°Cdigit</font></td>
+                        <td class="xl31" rowspan="4" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Date10 digithour</font></td>
+                        <td class="xl53" rowspan="4" valign="middle" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Temp1°Cdigit</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 5</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 6</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 7</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl31" rowspan="8" nowrap="nowrap" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial"> 6thByte     </font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 0</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Winddirection100° digit</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">CurrentRain Rate100 digitin mm/hr</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Temp10°Cdigit</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Temp10°Cdigit</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Temp10°Cdigit</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Temp10°Cdigit</font></td>
+                        <td class="xl24" rowspan="32" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">                                </font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Date1 digitDay</font></td>
+                        <td class="xl53" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Temp10°Cdigit</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 2</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 3</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 4</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">GustWindSpeed0.1m/sec</font></td>
+                        <td class="xl24" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">TotalRainfall0.1 digitin mm</font></td>
+                        <td class="xl31" rowspan="2" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Temp100°C</font></td>
+                        <td class="xl31" rowspan="2" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Temp100°C</font></td>
+                        <td class="xl31" rowspan="2" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Temp100°C</font></td>
+                        <td class="xl31" rowspan="2" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Temp100°C</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Date10 digitDay</font></td>
+                        <td class="xl53" rowspan="2" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Temp100°C</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 5</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 6</font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Over/Under</font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Over/Under</font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Over/Under</font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Over/Under</font></td>
+                        <td class="xl52" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Over/Under</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 7</font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Sign</font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Sign</font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Sign</font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Sign</font></td>
+                        <td class="xl52" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Sign</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl31" rowspan="8" nowrap="nowrap" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial"> 7thByte     </font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 0</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">GustWindSpeed1 m/sec</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">TotalRainfall1 digitin mm</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Hum1% digit </font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Hum1% digit </font></td>
+                        <td class="xl31" rowspan="8" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">   Check-sum   </font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Hum1% digit </font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Date1 digitMonth</font></td>
+                        <td class="xl53" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Hum1% digit </font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 2</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 3</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 4</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">GustWindSpeed10 m/sec</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">TotalRainfall10 digitin mm</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Hum10% digit </font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Hum10% digit </font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Hum10% digit </font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Date10 digitMonth</font></td>
+                        <td class="xl53" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Hum10% digit </font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 5</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 6</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 7</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl31" rowspan="8" nowrap="nowrap" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial"> 8thByte     </font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 0</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">AverageWindSpeed0.1 m/sec</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">TotalRainfall100 digitin mm</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">DewTemp1°Cdigit</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">DewTemp1°Cdigit</font></td>
+                        <td class="xl24" rowspan="16" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">                </font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">DewTemp1°Cdigit</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Date1 digitYear</font></td>
+                        <td class="xl53" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">DewTemp1°Cdigit</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 2</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 3</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 4</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">AverageWindSpeed1 m/sec</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">TotalRainfall1000 digitin mm</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">DewTemp10°Cdigit</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">DewTemp10°Cdigit</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">DewTemp10°Cdigit</font></td>
+                        <td class="xl32" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Date10 digitYear</font></td>
+                        <td class="xl53" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">DewTemp10°Cdigit</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 5</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 6</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 7</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl31" rowspan="8" nowrap="nowrap" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial"> 9thByte     </font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 0</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">AverageWindSpeed10 m/sec</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">YesterdayRainfall1 digitin mm</font></td>
+                        <td class="xl31" rowspan="8" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Check-sum</font></td>
+                        <td class="xl31" rowspan="8" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Check-sum</font></td>
+                        <td class="xl31" rowspan="8" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">ADCBARO<br>
+                        Reading</font></td>
+                        <td class="xl31" rowspan="8" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Check-sum</font></td>
+                        <td class="xl53" rowspan="8" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">ADC0BARO<br>
+                        Reading</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 2</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 3</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 4</font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> --</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">YesterdayRainfall10 digitin mm</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 5</font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Chill no 
+      data</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 6</font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Chill over</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 7</font></td>
+                        <td class="xl30" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Sign</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl31" rowspan="8" nowrap="nowrap" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial"> 10thByte     </font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 0</font></td>
+                        <td class="xl32" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">WindChill1°Cdigit</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">YesterdayRainfall100 digitin mm</font></td>
+                        <td colspan="3" class="xl24" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">    </font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">WeatherStatus</font></td>
+                        <td colspan="2" class="xl24" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">    </font></td>
+                        <td class="xl52" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">ADCbit9</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 1</font></td>
+                        <td class="xl54" rowspan="3" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">--</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 2</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 3</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 4</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">WindChill10°Cdigit</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">YesterdayRainfall1000 digitin mm</font></td>
+                        <td colspan="3" class="xl24" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">    </font></td>
+                        <td class="xl53" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">--</font></td>
+                        <td colspan="2" class="xl24" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">    </font></td>
+                        <td class="xl53" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> WeatherStatus </font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 5</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 6</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 7</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl31" rowspan="8" nowrap="nowrap" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial"> 11thByte     </font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 0</font></td>
+                        <td class="xl31" rowspan="8" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Check-sum   </font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">TotalStart Date1 digitminute</font></td>
+                        <td colspan="3" class="xl24" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">    </font></td>
+                        <td class="xl53" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Sea level<br>
+                        offset0.1 <br>
+                        digitmb</font></td>
+                        <td colspan="2" class="xl24" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">    </font></td>
+                        <td class="xl53" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">--</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 2</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 3</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 4</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">TotalStart Date10 digitminute</font></td>
+                        <td colspan="3" class="xl24" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">    </font></td>
+                        <td class="xl53" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Sea level<br>
+                        offset1<br>
+                        digitmb</font></td>
+                        <td colspan="2" class="xl24" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">    </font></td>
+                        <td class="xl53" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Sea level<br>
+                        offset0.1<br>
+                        digitmb</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 5</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 6</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 7</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl31" rowspan="8" nowrap="nowrap" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial"> 12thByte     </font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 0</font></td>
+                        <td class="xl24" rowspan="8" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">        </font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">TotalStart Date1 digithour</font></td>
+                        <td colspan="3" class="xl24" rowspan="8" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">        </font></td>
+                        <td class="xl53" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Sea level<br>
+                        offset10<br>
+                        digitmb</font></td>
+                        <td colspan="2" class="xl24" rowspan="8" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">        </font></td>
+                        <td class="xl53" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Sea level<br>
+                        offset1<br>
+                        digitmb</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 2</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 3</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 4</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">TotalStart Date10 digithour</font></td>
+                        <td class="xl53" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Sea level<br>
+                        offset100<br>
+                        digitmb</font></td>
+                        <td class="xl53" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Sea level<br>
+                        offset10<br>
+                        digitmb</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 5</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 6</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 7</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl31" rowspan="8" nowrap="nowrap" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial"> 13thByte     </font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 0</font></td>
+                        <td class="xl24" rowspan="8" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">        </font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">TotalStart Date1 digitDay</font></td>
+                        <td colspan="3" class="xl24" rowspan="8" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">        </font></td>
+                        <td class="xl31" rowspan="8" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">   Check-sum   </font></td>
+                        <td colspan="2" class="xl24" rowspan="8" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">        </font></td>
+                        <td class="xl53" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Sea level<br>
+                        offset100<br>
+                        digitmb</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 2</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 3</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 4</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">TotalStart Date10 digitDay</font></td>
+                        <td class="xl53" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">Sea level<br>
+                        offset1000<br>
+                        digitmb</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 5</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 6</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 7</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl31" rowspan="8" nowrap="nowrap" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial"> 14thByte     </font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 0</font></td>
+                        <td class="xl24" rowspan="8" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">        </font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">TotalStart Date1 digitMonth</font></td>
+                        <td colspan="6" class="xl24" rowspan="8" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">        </font></td>
+                        <td class="xl53" rowspan="8" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Check-sum</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 2</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 3</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 4</font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">TotalStart Date10 digitMonth</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 5</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 6</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 7</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl31" rowspan="8" nowrap="nowrap" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial"> 15thByte     </font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 0</font></td>
+                        <td class="xl24" rowspan="8" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">        </font></td>
+                        <td class="xl31" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">TotalStart Date1 digitYear</font></td>
+                        <td colspan="7" class="xl24" rowspan="16" nowrap="nowrap" align="center" bgcolor="#ffff7d"></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 2</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 3</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 4</font></td>
+                        <td class="xl32" rowspan="4" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">TotalStart Date10 digitYear</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 5</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 6</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 7</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl31" rowspan="8" nowrap="nowrap" bgcolor="#ffbe9f"><font size="-1"><b>
+						<font size="1" face="Arial"> 16thByte     </font></b></font></td>
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 0</font></td>
+                        <td class="xl24" rowspan="8" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial">        </font></td>
+                        <td class="xl31" rowspan="8" nowrap="nowrap" align="center" bgcolor="#ffff7d">
+						<font size="1" face="Arial"> Check-sum   </font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 1</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 2</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 3</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 4</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 5</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 6</font></td>
+                      </tr>
+                      <tr height="21">
+                        <td class="xl30" nowrap="nowrap" bgcolor="#ffbe9f">
+						<font size="2" face="Arial">Bit 7</font></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <font face="Arial">
+                  <br>
+                  <b><font size="2">Weather Status :</font></b><font size="2"><br>
+                  1100-sunny<br>
+                  0110-half cloudy<br>
+                  0010-cloudy<br>
+                  0011-rainny<br>
+                  <br>
+                  <br>
+                  <b>Channel : </b><br>
+                  0001- Channel 1<br>
+                  0010- Channel 2<br>
+                  0100- Channel 3<br>
+                  <br>
+                  <b>over: </b><br>
+                  1=over range<br>
+                  0=normal<br>
+                  <br>
+                  <b>under: </b><br>
+                  1=under range<br>
+                  0=normal<br>
+                  <br>
+                  <b>over/under :</b><br>
+                  1=over /under<br>
+                  0=normal<br>
+                  * to identify over/under<br>
+                  check also the sign of data<br>
+                  <br>
+                  <b>Low batt. :</b><br>
+                  1=low battery <br>
+                  <br>
+                  <b>Batt.Low :</b><br>
+                  1=low battery of main unit <br>
+                  <br>
+                  <b>Sign: </b><br>
+                  0=positive <br>
+                  1-negative <br>
+                  <br>
+                  <b>ADC baro reading : </b><br>
+                  range 0 to FF (hex) <br>
+                  <br>
+                  ADC0 &amp; ADCbit9 <br>
+                  range : 0 to 1FF (Hex) <br>
+                  where ADC0 is the LSB <br>
+                  ADCbit9 is the MSbit <br>
+                  <br>
+                  <b>Note :</b><br>
+                  1. For Device 5 (BTH), the barometic pressure
+                  reading = ADC baro reading (converted from
+                  HEX to BCD) + 795mb<br>
+                  For Device 6 (EXTBTH), the barometric pressure
+                  reading = ADC reading (converted from 9 bit
+                  HEX to BCD) + 600mb<br>
+                  2. For Device 5 (BTH), the Sea level offset
+                  of 1000mb digit is not send out. If the Sea
+                  level offset pressure is less than 400.0mb,<br>
+                  then it means the Sea level offset is (1000mb
+                  + offset). Howver, if the offset is larger
+                  or equal to 400.0mb, then (0mb + Offset)<br>
+                  The above will only applied to device 5.
+                  There is NO NEED TO ADJUST FOR DEVICE 6 (EXTBTH)<br>
+                  3. Sea level pressure reading = ADC baro
+                  reading (converted from HEX to BCD) + Sea
+                  level offset<br>
+                  4. Total start date = The date that total
+                  rainfall started to count.<br>
+                  5. The total rainfall that send is added
+                  by 0.5mm, please minus 0.5mm before display.<br>
+                  6. Check sum = the lower byte of the sum
+                  of the data send (include header)</font></font></body></html>

@@ -1,0 +1,95 @@
+Trame :  ff ff 04 41 03 81 c7
+
+Sonde 1: temp : -10.3	 batterie : 1
+Sonde 2: temp : 99999	 batterie : 0
+Sonde 3: temp : 99999	 batterie : 0
+Anemometre : Direction : 99999	 Rafale : 99999	 Moyenne : 99999	 Facteur de refroidissement : 99999	 batterie : 0
+Pluviometre : debit : 99999	 Total : 99999	 Cumul hier : 99999	 Date RAZ : 	 batterie : 0
+Sonde exterieure : temperature : 99999	 Humidite : 361617700	 Point de rosee : 32570	 batterie : 107
+Sonde interieure : temperature : 99999	 Humidite : 99999	 Point de rosee : 99999	 batterie : 0	 Pression atmospherique : 99999	 Pression niveau mer : 99999	 Prevision : 99999
+Heure : 
+Minute : 99999
+
+Trame :  ff ff 04 04 27 03 30
+
+Sonde 1: temp : -10.3	 batterie : 1
+Sonde 2: temp : 99999	 batterie : 0
+Sonde 3: temp : 32.7	 batterie : 0
+Anemometre : Direction : 99999	 Rafale : 99999	 Moyenne : 99999	 Facteur de refroidissement : 99999	 batterie : 0
+Pluviometre : debit : 99999	 Total : 99999	 Cumul hier : 99999	 Date RAZ : 	 batterie : 0
+Sonde exterieure : temperature : 99999	 Humidite : 361617700	 Point de rosee : 32570	 batterie : 107
+Sonde interieure : temperature : 99999	 Humidite : 99999	 Point de rosee : 99999	 batterie : 0	 Pression atmospherique : 99999	 Pression niveau mer : 99999	 Prevision : 99999
+Heure : 
+Minute : 99999
+
+Trame :  ff ff 0e 46 52
+
+Sonde 1: temp : -10.3	 batterie : 1
+Sonde 2: temp : 99999	 batterie : 0
+Sonde 3: temp : 32.7	 batterie : 0
+Anemometre : Direction : 99999	 Rafale : 99999	 Moyenne : 99999	 Facteur de refroidissement : 99999	 batterie : 0
+Pluviometre : debit : 99999	 Total : 99999	 Cumul hier : 99999	 Date RAZ : 	 batterie : 0
+Sonde exterieure : temperature : 99999	 Humidite : 361617700	 Point de rosee : 32570	 batterie : 107
+Sonde interieure : temperature : 99999	 Humidite : 99999	 Point de rosee : 99999	 batterie : 0	 Pression atmospherique : 99999	 Pression niveau mer : 99999	 Prevision : 99999
+Heure : 
+Minute : 46
+
+Trame :  ff ff 01 00 27 40 60 11 38 01 57 11 01 10 19 a2
+
+Sonde 1: temp : -10.3	 batterie : 1
+Sonde 2: temp : 99999	 batterie : 0
+Sonde 3: temp : 32.7	 batterie : 0
+Anemometre : Direction : 99999	 Rafale : 99999	 Moyenne : 99999	 Facteur de refroidissement : 99999	 batterie : 0
+Pluviometre : debit : 27	 Total : 1160.4	 Cumul hier : 138	 Date RAZ : 11:57 01/10/19	 batterie : 0
+Sonde exterieure : temperature : 99999	 Humidite : 361617700	 Point de rosee : 32570	 batterie : 107
+Sonde interieure : temperature : 99999	 Humidite : 99999	 Point de rosee : 99999	 batterie : 0	 Pression atmospherique : 99999	 Pression niveau mer : 99999	 Prevision : 99999
+Heure : 
+Minute : 46
+
+Trame :  ff ff 06 80 34 02 29 04 70 61 40 16 00 0e
+
+Sonde 1: temp : -10.3	 batterie : 1
+Sonde 2: temp : 99999	 batterie : 0
+Sonde 3: temp : 32.7	 batterie : 0
+Anemometre : Direction : 99999	 Rafale : 99999	 Moyenne : 99999	 Facteur de refroidissement : 99999	 batterie : 0
+Pluviometre : debit : 27	 Total : 1160.4	 Cumul hier : 138	 Date RAZ : 11:57 01/10/19	 batterie : 0
+Sonde exterieure : temperature : 99999	 Humidite : 361617700	 Point de rosee : 32570	 batterie : 107
+Sonde interieure : temperature : 23.4	 Humidite : 29	 Point de rosee : 4	 batterie : 0	 Pression atmospherique : 968	 Pression niveau mer : 16.4	 Prevision : 6
+Heure : 
+Minute : 46
+
+Trame :  ff ff 0f 00 16 05 03 20 4b
+
+Sonde 1: temp : -10.3	 batterie : 1
+Sonde 2: temp : 99999	 batterie : 0
+Sonde 3: temp : 32.7	 batterie : 0
+Anemometre : Direction : 99999	 Rafale : 99999	 Moyenne : 99999	 Facteur de refroidissement : 99999	 batterie : 0
+Pluviometre : debit : 27	 Total : 1160.4	 Cumul hier : 138	 Date RAZ : 11:57 01/10/19	 batterie : 0
+Sonde exterieure : temperature : 99999	 Humidite : 361617700	 Point de rosee : 32570	 batterie : 107
+Sonde interieure : temperature : 23.4	 Humidite : 29	 Point de rosee : 4	 batterie : 0	 Pression atmospherique : 968	 Pression niveau mer : 16.4	 Prevision : 6
+Heure : 16:00 05/03/20
+Minute : 46
+
+Trame :  ff ff 03 41 15 02 32 05 90
+
+Sonde 1: temp : -10.3	 batterie : 1
+Sonde 2: temp : 99999	 batterie : 0
+Sonde 3: temp : 32.7	 batterie : 0
+Anemometre : Direction : 99999	 Rafale : 99999	 Moyenne : 99999	 Facteur de refroidissement : 99999	 batterie : 0
+Pluviometre : debit : 27	 Total : 1160.4	 Cumul hier : 138	 Date RAZ : 11:57 01/10/19	 batterie : 0
+Sonde exterieure : temperature : 21.5	 Humidite : 32	 Point de rosee : 5	 batterie : 1
+Sonde interieure : temperature : 23.4	 Humidite : 29	 Point de rosee : 4	 batterie : 0	 Pression atmospherique : 968	 Pression niveau mer : 16.4	 Prevision : 6
+Heure : 16:00 05/03/20
+Minute : 46
+
+Trame :  ff ff 00 80 52 12 27 98 80 02 23
+
+Sonde 1: temp : -10.3	 batterie : 1
+Sonde 2: temp : 99999	 batterie : 0
+Sonde 3: temp : 32.7	 batterie : 0
+Anemometre : Direction : 252	 Rafale : 27.1	 Moyenne : 9.8	 Facteur de refroidissement : -2	 batterie : 0
+Pluviometre : debit : 27	 Total : 1160.4	 Cumul hier : 138	 Date RAZ : 11:57 01/10/19	 batterie : 0
+Sonde exterieure : temperature : 21.5	 Humidite : 32	 Point de rosee : 5	 batterie : 1
+Sonde interieure : temperature : 23.4	 Humidite : 29	 Point de rosee : 4	 batterie : 0	 Pression atmospherique : 968	 Pression niveau mer : 16.4	 Prevision : 6
+Heure : 16:00 05/03/20
+Minute : 46
