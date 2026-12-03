@@ -71,12 +71,12 @@ private:
 
 
     /*
-     * type 5 : sonde intérieure (trame "BTH")
+     * type 6 : sonde intérieure humidité et point de rosée et pression atmosphérique
      */
 
 
     /*
-     * type 3 : sonde extérieure de température, humidité et point de rosée (trame "Mushroom")
+     * type 3 : sonde extérieure de température, humidité et point de rosée
      */
 
 
